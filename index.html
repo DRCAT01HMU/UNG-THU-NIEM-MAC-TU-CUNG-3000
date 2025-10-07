@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trắc nghiệm: Ung Thư Niêm Mạc Tử Cung - TEAMDRCAT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --background-color: #ecf0f1;
+            --surface-color: #ffffff;
+            --correct-color: #2ecc71;
+            --incorrect-color: #e74c3c;
+            --font-family: 'Inter', sans-serif;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--background-color);
+            color: var(--secondary-color);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 15vw;
+            color: rgba(0, 90, 179, 0.08);
+            font-weight: 700;
+            z-index: 0;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--surface-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .icon-heart-pulse {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            line-height: 40px;
+            text-align: center;
+        }
+
+        .question-card {
+            background-color: #fdfdfd;
+            border-left: 5px solid var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .question-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .question-text {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .options-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .options-list li {
+            margin-bottom: 0.75rem;
+        }
+
+        .options-list label {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background-color: #f8f9fa;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            border: 1px solid #dee2e6;
+        }
+
+        .options-list label:hover {
+            background-color: #e9ecef;
+        }
+
+        .options-list input[type="radio"] {
+            margin-right: 12px;
+            accent-color: var(--primary-color);
+            transform: scale(1.2);
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transform: translateY(-2px);
+        }
+
+        #results-container {
+            text-align: center;
+        }
+
+        .score {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border-radius: var(--border-radius);
+        }
+        
+        .result-card {
+            border-left-width: 5px;
+            text-align: left;
+        }
+        
+        .result-options label {
+            pointer-events: none; /* Disable clicking on results */
+        }
+
+        .correct-answer {
+            background-color: #eafaf1 !important;
+            border-color: var(--correct-color) !important;
+            position: relative;
+        }
+        
+        .correct-answer::after {
+            content: '✔ Đáp án đúng';
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--correct-color);
+            font-weight: 700;
+        }
+
+        .incorrect-answer {
+            background-color: #fbebed !important;
+            border-color: var(--incorrect-color) !important;
+             position: relative;
+        }
+        
+        .incorrect-answer::after {
+            content: '✖ Lựa chọn của bạn';
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--incorrect-color);
+            font-weight: 700;
+        }
+        
+        .explanation {
+            margin-top: 1rem;
+            padding: 10px;
+            background-color: #e0f2fe;
+            border: 1px solid #90caf9;
+            border-radius: 6px;
+            text-align: left;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1rem;
+            border-top: 1px solid #dcdcdc;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="watermark">TEAMDRCAT</div>
+
+    <div class="container" id="main-container">
+        <header>
+            <h1>
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-heart-pulse"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.7-1 2.1 4.4 2.1-4.4.7 1h6.22"/></svg>
+                ÔN TẬP CÙNG TEAMDRCAT
+            </h1>
+        </header>
+
+        <form id="quiz-form">
+            <div id="quiz-container">
+                <!-- Questions will be loaded here by JavaScript -->
+            </div>
+            <div class="btn-container">
+                <button type="submit" class="btn" id="submit-btn">Nộp bài</button>
+            </div>
+        </form>
+
+        <div id="results-container" class="hidden">
+            <!-- Results will be loaded here by JavaScript -->
+        </div>
+
+        <footer>
+            <p>DỮ LIỆU ĐƯỢC BIÊN SOẠN VÀ TỔNG HỢP BỞI TEAMDRCAT</p>
+        </footer>
+    </div>
+
+    <script>
+        const quizData = [
+            { question: "Nhóm phụ nữ nào sau đây có nhiều nguy cơ bị ung thư nội mạc tử cung ?", options: ["Đa sản.", "Có tiền căn nạo thai nhiều lần.", "Béo phì.", "Sử dụng thuốc viên ngừa thai loại phối hợp.", "Tất cả các câu trên đều đúng."], answer: 2, explanation: "Béo phì làm tăng nồng độ estrogen do sự chuyển đổi androgen thành estrone ở mô mỡ, dẫn đến tình trạng cường estrogen không có progesterone đối kháng, kích thích niêm mạc tử cung tăng sinh và làm tăng nguy cơ ung thư." },
+            { question: "Qua chụp buồng tử cung-vòi trứng cản quang, hình ảnh nào sau đây gợi ý nhiều nhất đến ung thư nội mạc tử cung?", options: ["Hình ảnh lồi, tẩm nhuận cản quang đều.", "Hình ảnh khuyết, bờ nhẵn, cản quang đồng nhất.", "Buồng tử cung thu nhỏ kích thước, bờ hình dợn sóng.", "Hình ảnh khuyết, bờ răng cưa, cản quang không đồng nhất.", "Hình dạng lồi, bờ không đều, thành tử cung hình dợn sóng."], answer: 3, explanation: "Sự phát triển không đều, xâm lấn của khối u ung thư vào buồng tử cung tạo ra hình ảnh khuyết thuốc cản quang với bờ nham nhở, răng cưa. Vùng hoại tử trong khối u làm cho việc bắt thuốc không đồng nhất." },
+            { question: "Nhóm phụ nữ nào sau đây có nhiều nguy cơ bị ung thư niêm mạc tử cung?", options: ["Tuổi từ 50-70 tuổi", "Không sinh đẻ hoặc giảm sinh sản", "Béo phì, đái đường, cao huyết áp", "Mãn kinh muộn", "A,B,C,D đúng"], answer: 4, explanation: "Tất cả các yếu tố trên (tuổi 50-70, không sinh đẻ, béo phì, tiểu đường, cao huyết áp, mãn kinh muộn) đều là yếu tố nguy cơ cao của ung thư niêm mạc tử cung, chủ yếu liên quan đến tình trạng cường estrogen kéo dài." },
+            { question: "Xét nghiệm cận lâm sàng nào sau đây có thể giúp chẩn đoán chính xác ung thư niêm mạc tử cung?", options: ["Soi buồng tử cung và siêu âm", "Chụp buồng tử cung và siêu âm", "Tế bào học dịch hút từ buồng tử cung", "Nạo sinh thiết từng phần buồng tử cung", "A,B,C,D đúng"], answer: 3, explanation: "Nạo sinh thiết từng phần (buồng tử cung và kênh cổ tử cung) và làm giải phẫu bệnh là 'tiêu chuẩn vàng' để chẩn đoán xác định ung thư niêm mạc tử cung. Phương pháp này cho kết quả mô học chính xác nhất." },
+            { question: "Theo phân loại của FIGO, giai đoạn II của ung thư niêm mạc tử cung khi:", options: ["Ung thư giới hạn ở thân tử cung, buồng tử cung sâu dưới 8 cm", "Ung thư giới hạn ở thân tử cung, buồng tử cung sâu hơn 8 cm", "Ung thư lan vào lớp cơ thân tử cung xuống đến eo và cổ tử cung", "Ung thư lan sâu vào lớp cơ tử cung và chỉ lan đến eo tử cung", "Ung thư lan vào lớp cơ thân tử cung, eo, cổ tử cung và đến bề mặt 1/3 trên âm đạo"], answer: 2, explanation: "Theo FIGO, giai đoạn II là khi ung thư đã lan từ thân tử cung xuống cổ tử cung nhưng chưa vượt ra ngoài tử cung." },
+            { question: "Ung thư niêm mạc đã lan ra khỏi tử cung nhưng vẫn còn khu trú trong tiểu khung, xâm lấn vào âm đạo thì được xếp vào giai đoạn", options: ["II a", "II b", "III", "IV a", "IV b"], answer: 2, explanation: "Giai đoạn III là khi ung thư lan ra ngoài tử cung nhưng vẫn còn trong tiểu khung. Xâm lấn âm đạo là một đặc điểm của giai đoạn IIIA (theo FIGO 2009)." },
+            { question: "Liên quan đến ung thư niêm mạc tử cung, câu nào đúng:", options: ["Là các khối u phát triển từ cơ tử cung", "Trên 80% trường hợp gặp ở người mãn kinh", "Trên 50% trường hợp gặp ở người mãn kinh", "Khoảng 75% có nguồn gốc từ biểu mô tuyến niêm mạc tử cung.", "Thường gặp biểu mô biệt hoá lát xen lẫn với biểu mô tuyến"], answer: 1, explanation: "Ung thư niêm mạc tử cung là bệnh lý phổ biến ở phụ nữ sau mãn kinh, với đỉnh cao ở độ tuổi 60-70. Hơn 80% các trường hợp xảy ra ở phụ nữ đã mãn kinh." },
+            { question: "Các yếu tố tiên lượng trong ung thư niêm mạc tử cung sau đây đều đúng, NGOẠI TRỪ:", options: ["Tuổi", "Độ xâm nhập vào cơ TC", "Lan tràn hạch", "Béo phì"], answer: 3, explanation: "Béo phì là một yếu tố nguy cơ gây bệnh, nhưng không phải là yếu tố tiên lượng trực tiếp về khả năng sống còn sau khi đã mắc bệnh. Các yếu tố tiên lượng chính bao gồm giai đoạn bệnh, độ biệt hóa của khối u, độ xâm nhập vào cơ tử cung và tình trạng di căn hạch." },
+            { question: "Về ung thư niêm mạc tử cung, chọn câu sai:", options: ["Là ung thư đứng thứ 2 trong phụ khoa", "Tỷ lệ cao đối với phụ nữ trong khoảng 40-50 tuổi", "Là ung thư phụ thuộc hormon", "Độ II được đặc trưng bởi sự lan tràn tới lỗ trong CTC"], answer: 1, explanation: "Ung thư niêm mạc tử cung chủ yếu gặp ở phụ nữ sau mãn kinh, độ tuổi thường gặp là trên 50-60 tuổi, do đó tỷ lệ cao trong khoảng 40-50 tuổi là không chính xác." },
+            { question: "Xét nghiệm không cần thiết trong trường hợp ung thư niêm mạc tử cung giai đoạn Ia:", options: ["Phiến đồ AĐ - CTC", "Sinh thiết NMTC định hướng", "Siêu âm gan", "Chụp cắt lớp bụng – tiểu khung"], answer: 2, explanation: "Ở giai đoạn Ia, ung thư còn rất khu trú tại niêm mạc tử cung và chưa xâm lấn cơ tử cung. Khả năng di căn xa đến gan là cực kỳ thấp, do đó siêu âm gan thường không được chỉ định thường quy ở giai đoạn này." },
+            { question: "Với phụ nữ đã mãn kinh, có các yếu tố sau đều thuận lợi cho ung thư nội mạc TC, NGOẠI TRỪ:", options: ["Có bệnh tiểu đường", "Có hiện tượng loãng xương", "Có tiền sử vô sinh / sẩy thai liên tiếp", "Có tiền sử dùng estrogen ngoại lai kéo dài"], answer: 1, explanation: "Loãng xương là tình trạng liên quan đến sự sụt giảm estrogen sau mãn kinh. Ngược lại, ung thư nội mạc tử cung liên quan đến tình trạng cường estrogen. Do đó, loãng xương không phải là yếu tố thuận lợi cho bệnh này." },
+            { question: "Đã mãn kinh, khi có triệu chứng sau thì cần nghĩ tới ung thư nội mạc TC", options: ["Ra máu bất thường", "Ra khí hư nhiều, nhầy hoặc mủ lẫn ít máu", "Đái rắt và TC sa xuống âm đạo", "Chỉ có A / B"], answer: 3, explanation: "Ra máu âm đạo bất thường và ra khí hư lẫn máu hoặc mủ sau mãn kinh là hai triệu chứng lâm sàng điển hình và đáng báo động nhất của ung thư nội mạc tử cung, cần phải được thăm khám ngay lập tức." },
+            { question: "Phụ nữ tự nhiên ra máu sau mãn kinh, bệnh đầu tiên cần nghĩ tới là:", options: ["U xơ TC", "Ung thư nội mạc TC", "U buồng trứng nội tiết", "Polype buồng TC"], answer: 1, explanation: "Ra máu sau mãn kinh được coi là triệu chứng của ung thư nội mạc tử cung cho đến khi có bằng chứng ngược lại. Đây là nguyên tắc cơ bản trong thực hành phụ khoa để tránh bỏ sót chẩn đoán." },
+            { question: "Tiên lượng sống 5 năm của ung thư nội mạc tử cung g.đ I vào khoảng:", options: ["> 80%", "> 70%", "> 60%", "> 50%"], answer: 0, explanation: "Giai đoạn I có tiên lượng rất tốt vì ung thư còn khu trú ở thân tử cung. Với phác đồ điều trị chuẩn (phẫu thuật), tỷ lệ sống sau 5 năm thường rất cao, trên 80-90%." },
+            { question: "Theo phân loại của FIGO, ung thư niêm mạc tử cung đã xâm lấn tới bàng quang hay trực tràng thì được xếp vào giai đoạn:", options: ["IIB", "IIIA", "IIIB", "IVA", "IVB"], answer: 3, explanation: "Giai đoạn IVA được xác định khi ung thư xâm lấn trực tiếp vào niêm mạc bàng quang hoặc niêm mạc ruột (trực tràng), là một dấu hiệu của bệnh ở giai đoạn tiến xa tại chỗ." },
+            { question: "Theo phân loại của FIGO, ung thư niêm mạc tử cung đã xâm lấn tới vùng thân và eo tử cung được xếp vào:", options: ["Giai đoạn IA", "Giai đoạn IB", "Giai đoạn II", "Giai đoạn III", "Giai đoạn IVA"], answer: 1, explanation: "Theo FIGO, giai đoạn IB là khi ung thư giới hạn ở thân tử cung, có xâm lấn từ 1/2 lớp cơ trở lên." },
+            { question: "Xét nghiệm có giá trị nhất giúp chẩn đoán xác định ung thư  niêm mạc tử cung là:", options: ["Siêu âm với đầu dò âm đạo", "Nạo sinh thiết từng phần", "Chụp buồng tử cung - vòi trứng có cản quang", "Soi buồng tử cung", "Phiến đồ tế bào hút dịch từ buồng tử cung"], answer: 1, explanation: "Nạo sinh thiết từng phần và gửi giải phẫu bệnh là phương pháp duy nhất cho phép chẩn đoán xác định bằng mô học, là tiêu chuẩn vàng trong chẩn đoán ung thư niêm mạc tử cung." },
+            { question: "Ung thư niêm mạc tử cung giai đoạn muộn cần chẩn đoán phân biệt với:", options: ["Ung thư cổ tử cung", "Ung thư tế bào lá nuôi", "Sarcoma tử cung", "Polip buồng tử cung", "U xơ tử cung"], answer: 2, explanation: "Sarcoma tử cung là một loại ung thư phát triển từ lớp cơ hoặc mô liên kết của tử cung. Ở giai đoạn muộn, cả hai bệnh đều có thể làm tử cung to lên, gây triệu chứng tương tự, cần chẩn đoán phân biệt bằng giải phẫu bệnh." },
+            { question: "Triệu trứng lâm sàng thường gặp của ung thư niêm mạc tử cung là:", options: ["Ra huyết tự nhiên, tái phát từng đợt sau khi đã mãn kinh", "Ra khí hư hôi", "Đau vùng hạ vị hoặc vùng chậu hông ở giai đoạn muộn", "Khám mỏ vịt thấy máu chảy ra từ cổ tử cung", "Thăm âm đạo thấy khối lượng mật độ di động của tử cung thay đổi tuỳ thuộc vào giai đoạn của bệnh"], answer: 0, explanation: "Khoảng 90% bệnh nhân ung thư nội mạc tử cung có triệu chứng ra máu âm đạo bất thường, đặc biệt là ra máu sau mãn kinh. Đây là triệu chứng sớm và quan trọng nhất." },
+            { question: "Ở phụ nữ mãn kinh, có thể kết luận là có tăng sinh niêm mạc tử cung khi bề dày lớp niêm mạc tử cung đo được trên siêu âm là:", options: ["Trên 4mm", "Trên 6mm", "Trên 8mm", "Trên 10mm", "Trên 9 mm"], answer: 0, explanation: "Ở phụ nữ mãn kinh không dùng liệu pháp hormon thay thế, lớp nội mạc tử cung thường teo mỏng. Bề dày nội mạc tử cung trên 4-5mm được coi là bất thường và cần được sinh thiết để loại trừ tăng sinh hoặc ung thư." },
+            { question: "Đặc điểm của ung thư niêm mạc tử cung, NGOẠI TRỪ:", options: ["Tuổi trung bình của ung thư niêm mạc tử cung cao hơn tuổi trung bình của ung thư cổ tử cung", "Có liên quan đến tình trạng cường Oestrogen", "Ở giai đoạn sớm triệu chứng lâm sàng thường nghèo nàn", "Có thể dễ dàng phát hiện sớm bằng phiến đồ tế bào âm đạo", "Tiên lượng tùy thuộc vào độ biệt hóa của tế bào ung thư."], answer: 3, explanation: "Phiến đồ tế bào âm đạo (Pap'smear) có độ nhạy thấp trong việc phát hiện ung thư nội mạc tử cung vì nó chủ yếu lấy tế bào ở cổ tử cung. Tế bào ung thư từ buồng tử cung ít khi bong ra và xuất hiện trong mẫu phết." },
+            { question: "Xét nghiệm cận lâm sàng nào sau đây có thể giúp chẩn đoán xác định ung thư nội mạc tử cung:", options: ["Siêu âm với đầu dò âm đạo.", "Sinh thiết niêm mạc tử cung.", "Chụp buồng tử cung- vòi trứng có chuẩn bị.", "Soi buồng tử cung."], answer: 1, explanation: "Sinh thiết niêm mạc tử cung (bằng ống Pipelle hoặc nạo sinh thiết) để lấy mẫu mô và xét nghiệm giải phẫu bệnh là phương pháp chẩn đoán xác định (tiêu chuẩn vàng)." },
+            { question: "Phụ nữ đã mãn kinh tự nhiên ra máu âm đạo, bệnh đầu tiên cần nghĩ tới là:", options: ["U xơ tử cung.", "Ung thư nội mạc tử cung.", "U buồng trứng nội tiết.", "Polype buồng tử cung."], answer: 1, explanation: "Mọi trường hợp ra máu âm đạo ở phụ nữ đã mãn kinh đều phải được coi là dấu hiệu của ung thư nội mạc tử cung cho đến khi có chẩn đoán loại trừ. Đây là một nguyên tắc quan trọng trong thực hành lâm sàng." },
+            { question: "Một phụ nữ đã mãn kinh, dấu hiệu nào sau đây nghĩ đến ung thư nội mạc tử cung:", options: ["Người gầy, sụt cân nhanh chóng", "Đau bụng vùng hạ vị", "Khí hư hôi lẫn máu ra từ tử cung", "Khám thấy khối u ở hố chậu"], answer: 2, explanation: "Ngoài ra máu âm đạo, khí hư có mùi hôi, lẫn máu hoặc mủ cũng là một triệu chứng thường gặp, do khối u bị hoại tử, nhiễm trùng." },
+            { question: "Theo FIGO ung thư nội mạc tử cung xâm lấn thân và cổ tử cung xếp vào giai đoạn:", options: ["Ia", "Ib", "II", "III"], answer: 2, explanation: "Theo phân loại FIGO, khi ung thư đã lan từ thân tử cung xuống xâm lấn mô đệm cổ tử cung, bệnh được xếp vào giai đoạn II." },
+            { question: "Khi K nội mạc tử cung giai đoạn II, tỷ lệ sống trên 5 năm sau phẩu thuật là:", options: ["40%", "50%", "60%", "70%"], answer: 3, explanation: "Giai đoạn II có tiên lượng kém hơn giai đoạn I do ung thư đã lan xuống cổ tử cung, làm tăng nguy cơ di căn hạch vùng. Tuy nhiên, với điều trị tích cực (phẫu thuật và có thể xạ trị bổ trợ), tỷ lệ sống 5 năm vẫn khá cao, khoảng 70-80%." },
+            { question: "Khi K nội mạc tử cung giai đoạn III, tỷ lệ sống trên 5 năm sau phẩu thuật là:", options: ["40%", "50%", "60%", "70%"], answer: 0, explanation: "Giai đoạn III cho thấy ung thư đã lan ra ngoài tử cung nhưng còn trong tiểu khung (di căn buồng trứng, vòi trứng, âm đạo, hạch chậu). Tiên lượng xấu hơn đáng kể, tỷ lệ sống 5 năm giảm xuống khoảng 40-60%." },
+            { question: "Khi K nội mạc tử cung giai đoạn I, tỷ lệ sống trên 5 năm sau phẩu thuật là:", options: ["20% - 30%", "40% - 50%", "60% - 65%", "70% - 75%"], answer: 3, explanation: "Giai đoạn I có tiên lượng rất tốt. Tùy thuộc vào độ biệt hóa và độ xâm lấn cơ tử cung (IA hay IB), tỷ lệ sống 5 năm dao động trong khoảng 70-95%. Mức 70-75% là một ước tính hợp lý." },
+            { question: "Tỷ lệ sống trên 5 năm nếu bị K nội mạc tử cung giai đoạn IV là:", options: ["10%", "9%", "8%", "7%"], answer: 1, explanation: "Giai đoạn IV là giai đoạn di căn xa (phổi, gan, xương...) hoặc xâm lấn bàng quang/trực tràng. Tiên lượng ở giai đoạn này rất xấu, tỷ lệ sống 5 năm thường dưới 15-20%. Con số 9% phản ánh sự nghiêm trọng của bệnh ở giai đoạn cuối." },
+            { question: "Trong ung thư sinh dục ở phụ nữ Việt Nam, ung thư nội mạc tử cung đứng hàng thứ mấy:", options: ["Nhất", "Nhì", "Ba", "Tư"], answer: 1, explanation: "Ở các nước phát triển, ung thư nội mạc tử cung là ung thư phụ khoa thường gặp nhất. Tại Việt Nam, ung thư cổ tử cung vẫn đứng đầu, tiếp theo là ung thư nội mạc tử cung và ung thư buồng trứng." },
+            { question: "Khi chụp buồng tử cung để khảo sát ung thư niêm mạc tử cung cần bơm thuốc cản quang với áp lực đủ mạnh để có thể khảo sát cả hai vòi trứng.", options: ["Đúng", "Sai"], answer: 1, explanation: "Bơm thuốc cản quang với áp lực mạnh có nguy cơ đẩy các tế bào ung thư từ buồng tử cung qua vòi trứng vào ổ bụng, gây di căn. Do đó, thủ thuật này cần được thực hiện với áp lực nhẹ nhàng, chỉ đủ để khảo sát buồng tử cung." },
+            { question: "Chụp cắt lớp là một phương pháp hữu hiệu để xác định mức độ xâm lấn và lan tràn của ung thư.", options: ["Đúng", "Sai"], answer: 0, explanation: "Chụp cắt lớp vi tính (CT scan) hoặc cộng hưởng từ (MRI) rất hữu ích trong việc đánh giá mức độ xâm lấn của khối u vào cơ tử cung, lan đến cổ tử cung, di căn hạch và các cơ quan xa, giúp phân giai đoạn và lên kế hoạch điều trị." },
+            { question: "Ung thư niêm mạc tử cung thường lan tràn theo đường tĩnh mạch.", options: ["Đúng", "Sai"], answer: 1, explanation: "Ung thư niêm mạc tử cung lan tràn chủ yếu theo 3 đường: lan trực tiếp vào cơ tử cung và các cơ quan lân cận, theo đường bạch huyết đến các hạch chậu và cạnh động mạch chủ, và lan theo bề mặt đến cổ tử cung, vòi trứng." },
+            { question: "Để chẩn đoán chính xác ung thư niêm mạc tử cung cần nạo sinh thiết từng phần buồng tử cung và ống cổ tử cung.", options: ["Đúng", "Sai"], answer: 1, explanation: "Đây là câu hỏi hơi gây nhầm lẫn. Nạo sinh thiết từng phần là tiêu chuẩn vàng, nhưng nó chẩn đoán UNG THƯ NỘI MẠC TỬ CUNG. Việc nạo riêng ống cổ tử cung là để xác định xem ung thư đã lan xuống cổ tử cung chưa (Giai đoạn II), chứ không phải để chẩn đoán chính xác ung thư ở niêm mạc." },
+            { question: "Thời gian cần tầm soát ung thư nội mạc tử cung đối với phụ nữ có nguy cơ cao sau khi mãn kinh mấy năm:", options: ["Hai", "Ba", "Bốn", "Năm"], answer: 0, explanation: "Không có khuyến cáo chính thức về thời gian bắt đầu tầm soát, nhưng các phụ nữ có nguy cơ cao nên được tư vấn và có thể bắt đầu tầm soát (ví dụ bằng siêu âm, sinh thiết) ngay sau khi mãn kinh hoặc sớm hơn." },
+            { question: "Tỷ lệ âm tính giả của test progesteron trong tầm soát ung thư nội mạc tử cung là:", options: ["15 %", "20 %", "25 %", "30 %"], answer: 0, explanation: "Test progesteron (dùng progestin và sau đó sinh thiết) có tỷ lệ âm tính giả, nghĩa là có bệnh nhưng xét nghiệm không phát hiện ra. Tỷ lệ này được ước tính vào khoảng 15%, cho thấy đây không phải là một test sàng lọc hoàn hảo." },
+            { question: "Qua chụp buồng tử cung - vòi trứng có cản quang, hình ảnh gợi ý nhiều đến ung thư niêm mạc tử cung là: Hình khuyết, bờ nham nhở, cản quang không đồng nhất", options: ["Đúng", "Sai"], answer: 0, explanation: "Đúng. Đây là hình ảnh điển hình của một khối u sùi, phát triển không đều trong lòng tử cung, có vùng hoại tử nên bắt thuốc không đồng nhất." },
+            { question: "Sinh thiết niêm mạc tử cung với mục đích: Chẩn đoán ung thư thân tử cung", options: ["Đúng", "Sai"], answer: 0, explanation: "Đúng. Mục đích chính và quan trọng nhất của sinh thiết niêm mạc tử cung là lấy mẫu mô để xét nghiệm giải phẫu bệnh, nhằm chẩn đoán xác định ung thư hoặc các tổn thương tiền ung thư." },
+            { question: "Hình ảnh mô học của ung thư trong biểu mô niêm mạc tử cung (Cancer in situ giai đoạn O)  là: Quá sản + loạn sản biểu mô tuyến", options: ["Đúng", "Sai"], answer: 0, explanation: "Đúng. Giai đoạn 0 (Carcinoma in situ) chính là tình trạng tăng sinh không điển hình mức độ nặng, các tế bào tuyến đã biến đổi thành ác tính nhưng chưa phá vỡ màng đáy." },
+            { question: "Nguyên nhân gây ung thư niêm mạc tử cung là: Cường Oestrogen", options: ["Đúng", "Sai"], answer: 0, explanation: "Đúng. Tình trạng cường estrogen kéo dài mà không có progesterone đối kháng là nguyên nhân chính gây ra type 1 của ung thư nội mạc tử cung (loại phổ biến nhất), thông qua việc kích thích liên tục sự tăng sinh của niêm mạc tử cung." },
+            { question: "Nhóm phụ nữ có nhiều nguy cơ bị ung thư niêm mạc tử cung là: Có vòng kinh không phóng noãn (hội chứng Stein - Leventhal)", options: ["Đúng", "Sai"], answer: 0, explanation: "Đúng. Vòng kinh không phóng noãn (như trong hội chứng buồng trứng đa nang Stein-Leventhal) dẫn đến tình trạng không sản xuất progesterone ở pha sau của chu kỳ, gây ra cường estrogen tương đối và làm tăng nguy cơ." },
+            { question: "Nhóm phụ nữ có nhiều nguy cơ bị ung thư niêm mạc tử cung là: Béo phì", options: ["Đúng", "Sai"], answer: 0, explanation: "Đúng. Mô mỡ có khả năng chuyển đổi androgen thành estrogen, gây tăng nồng độ estrogen trong máu và là một yếu tố nguy cơ quan trọng." },
+            { question: "Nhóm phụ nữ có nguy cơ bị ung thư niêm mạc tử cung là: Tăng sinh niêm mạc tử cung", options: ["Đúng", "Sai"], answer: 0, explanation: "Đúng. Đặc biệt là tăng sinh không điển hình, đây được coi là một tổn thương tiền ung thư, có nguy cơ cao tiến triển thành ung thư xâm lấn." },
+            { question: "Nhóm phụ nữ có nguy cơ bị ung thư niêm mạc tử cung là: Cao huyết áp hoặc đái đường", options: ["Đúng", "Sai"], answer: 0, explanation: "Đúng. Cao huyết áp và đái tháo đường thường đi kèm với béo phì và rối loạn chuyển hóa, là những yếu tố liên quan đến tình trạng cường estrogen và tăng nguy cơ ung thư." },
+            { question: "Nhóm phụ nữ có nguy cơ bị ung thư niêm mạc tử cung là: Dùng Oestrogen bừa bãi", options: ["Đúng", "Sai"], answer: 0, explanation: "Đúng. Sử dụng liệu pháp estrogen đơn thuần (không có progestin phối hợp) ở phụ nữ còn tử cung là một yếu tố nguy cơ rất cao gây ung thư nội mạc tử cung." },
+            { question: "Ung thư nội mạc tử cung là loại ung thư lệ thuộc nội tiết", options: ["Đúng", "Sai"], answer: 0, explanation: "Đúng. Đa số các trường hợp (Type 1) phát triển dưới sự kích thích của estrogen và có thụ thể nội tiết dương tính. Đây là cơ sở cho việc điều trị bằng hormone." },
+            { question: "Ung thư nội mạc tử cung thường gặp ở phụ nữ đã mãn kinh", options: ["Đúng", "Sai"], answer: 0, explanation: "Đúng. Đỉnh tuổi mắc bệnh là sau mãn kinh, khoảng 60-70 tuổi, do sự tích lũy các yếu tố nguy cơ và sự thay đổi nội tiết tố theo thời gian." },
+            { question: "Tất cả những câu sau đây về ung thư nội mạc tử cung đều đúng, NGOẠI TRỪ:", options: ["Tuổi trung bình của ung thư nội mạc tử cung cao hơn tuổi trung bình của ung thư cổ tử cung.", "Phụ nữ bị vô sinh nằm trong nhóm có nguy cơ cao.", "Là một loại ung thư có liên quan đến tình trạng cường estrogen trong cơ thể.", "Có thể dễ dàng truy tầm phát hiện sớm nhờ Pap’smear.", "Tiên lượng tùy thuộc vào độ biệt hóa của tế bào ung thư"], answer: 3, explanation: "Pap'smear (phết tế bào cổ tử cung) có độ nhạy rất thấp để phát hiện ung thư nội mạc tử cung vì nó được thiết kế để tầm soát ung thư cổ tử cung." },
+            { question: "Điều trị cắt tử cung toàn phần, 2 phần phụ, 1 phần âm đạo và nạo hạch tiểu khung, NGOẠI TRỪ:", options: ["Ung thư niêm mạc tử cung lan xuống cổ tử cung", "Ung thư niêm mạc tử cung lan xuống cổ tử cung, âm đạo", "Ung thư niêm mạc tử cung còn khu trú ở thân tử cung", "Ung thư niêm mạc di căn đến tiểu khung", "Chỉ áp dụng đối với ung thư cổ tử cung"], answer: 2, explanation: "Khi ung thư còn khu trú ở thân tử cung (Giai đoạn I), phác đồ chuẩn là cắt tử cung toàn phần và 2 phần phụ. Việc cắt một phần âm đạo và nạo hạch chậu thường chỉ được thực hiện ở các giai đoạn cao hơn hoặc có yếu tố nguy cơ cao." },
+            { question: "Triệu chứng lâm sàng thường gặp của ung thư niêm mạc tử cung:", options: ["Rong kinh - cường kinh", "Khí hư nhiều, trong, không hôi", "Ra máu âm đạo bất thường sau mãn kinh", "Tiểu rắt – són tiểu khi gắng sức.", "Tất cả đều sai."], answer: 2, explanation: "Ra máu sau mãn kinh là triệu chứng báo động và phổ biến nhất, xuất hiện ở khoảng 90% các trường hợp. Bất kỳ trường hợp ra máu nào sau khi đã mãn kinh đều cần được thăm khám kỹ lưỡng." },
+            { question: "Vai trò của siêu âm trong chẩn đoán ung thư niêm mạc tử cung:", options: ["Chẩn đoán xác định bệnh lý", "Phát hiện sớm các hình ảnh dày niêm mạc tử cung", "Giúp khảo sát các bệnh lý phối hợp ở tử cung - phần phụ", "A & B đúng.", "B & C đúng."], answer: 4, explanation: "Siêu âm không thể chẩn đoán xác định ung thư (cần giải phẫu bệnh) nhưng nó rất quan trọng trong việc đo bề dày nội mạc tử cung (giúp phát hiện bất thường) và đánh giá các cấu trúc khác ở tử cung, phần phụ." },
+            { question: "Tiên lượng của ung thư niêm mạc tử cung theo độ biệt hoá tế bào xấu dần theo thứ tự:", options: ["Độ 3, độ 2, độ 1", "Độ 2, độ 3, độ 1", "Độ 1, độ 2, độ 3", "Độ 1, độ 2, độ 3, độ 4.", "Độ 4, độ 3, độ 2, độ 1."], answer: 2, explanation: "Độ biệt hóa (Grade) mô tả mức độ giống của tế bào ung thư so với tế bào bình thường. Độ 1 (biệt hóa rõ) có tiên lượng tốt nhất, độ 2 (trung bình), và độ 3 (kém biệt hóa) có tiên lượng xấu nhất do tế bào ác tính hơn và dễ di căn hơn." },
+            { question: "Điều trị ung thư niêm mạc tử cung giai đoạn Ia ở phụ nữ 60 tuổi, chọn câu đúng nhất:", options: ["Hóa trị liệu", "Xạ trị liệu ngoài", "Cắt TC và 2 phần phụ", "Nạo sinh thiết"], answer: 2, explanation: "Ở giai đoạn Ia (ung thư khu trú, chưa xâm lấn hoặc xâm lấn <1/2 cơ tử cung), phẫu thuật cắt tử cung toàn phần và 2 phần phụ là phương pháp điều trị triệt để và hiệu quả nhất. Hóa trị và xạ trị thường chỉ dành cho các giai đoạn muộn hơn hoặc có yếu tố nguy cơ cao." },
+            { question: "Những câu liên quan đến ung thư nội mạc tử cung sau đều đúng, NGOẠI TRỪ:", options: ["Tăng sinh nội mạc tử cung không điển hình được xem là một dạng tổn thương tiền ung thư", "Triệu chứng lâm sàng có thể có là ứ dịch, ứ mủ lòng tử cung", "Lan tràn chủ yếu là lan theo bề mặt và theo đường bạch huyết", "Điều trị chủ yếu bằng progestogen"], answer: 3, explanation: "Điều trị chủ yếu và triệt để nhất của ung thư nội mạc tử cung là phẫu thuật. Điều trị bằng progestogen (nội tiết) chỉ được áp dụng trong một số trường hợp đặc biệt như bệnh nhân trẻ tuổi muốn bảo tồn khả năng sinh sản hoặc bệnh nhân quá yếu không thể phẫu thuật." },
+            { question: "Hãy chọn 1 phương pháp đúng để sàng lọc ung thư nội mạc tử cung ?", options: ["Thử Pap’ smear định kỳ hàng năm cho tất cả phụ nữ đã mãn kinh", "Test progesteron cho các phụ nữ sau mãn kinh 2 năm", "Chụp buồng tử cung – vòi trứng có cản quang định kỳ hàng năm", "Siêu âm định kỳ"], answer: 1, explanation: "Test progesteron (cho bệnh nhân dùng progesteron trong vài ngày, nếu không ra máu chứng tỏ nội mạc đã teo, nếu ra máu thì có thể do tăng sinh và cần sinh thiết) là một phương pháp sàng lọc được đề xuất cho nhóm nguy cơ cao." },
+            { question: "Trường hợp ung thư nội mạc tử cung đã lan xuống vùng cổ, nên chọn cách điều trị nào sau đây (đặt giả thiết thể trạng bệnh nhân còn tốt) ?", options: ["Điều trị bằng hoá chất (5FU / Cyclophosphamid)", "Cắt tử cung toàn phần và 2 phần phụ + một phần âm đạo + vét hạch chậu", "Điều trị nội tiết progestogen", "Tia xạ với Cobalt-60"], answer: 1, explanation: "Khi ung thư đã lan xuống cổ tử cung (Giai đoạn II), phẫu thuật cần phải triệt để hơn, tương tự như phẫu thuật trong ung thư cổ tử cung, bao gồm cắt tử cung toàn phần, 2 phần phụ, một phần âm đạo và nạo vét hạch chậu (phẫu thuật Wertheim-Meigs cải biên)." },
+            { question: "Trên lâm sàng ung thư niêm mạc tử cung giai đoạn sớm có thể nhầm với:", options: ["Tăng sinh niêm mạc tử cung lành tính", "Rối loạn tiền mãn kinh", "Viêm niêm mạc tử cung", "Polip buồng tử cung", "Sảy thai sót rau"], answer: 0, explanation: "Cả ung thư giai đoạn sớm và tăng sinh lành tính đều có thể gây triệu chứng ra máu bất thường và hình ảnh nội mạc tử cung dày trên siêu âm. Chẩn đoán phân biệt cuối cùng phải dựa vào kết quả giải phẫu bệnh." },
+            { question: "Trong các loại tăng sinh nội mạc tử cung sau đây, loại nào có tiên lượng xấu nhất:", options: ["Tăng sinh niêm mạc giản đơn", "Tăng sinh niêm mạc dạng đa polip", "Tăng sinh niêm mạc dạng nang tuyến", "Tăng sinh tuyến đơn giản", "Tăng sinh niêm mạc không điển hình"], answer: 4, explanation: "Tăng sinh không điển hình (Atypical hyperplasia) được coi là tổn thương tiền ung thư thật sự, với nguy cơ tiến triển thành ung thư xâm lấn lên đến 25-30% nếu không được điều trị, do đó có tiên lượng xấu nhất." },
+            { question: "Điều trị tăng sinh niêm mạc tử cung bằng phương pháp cắt tử cung toàn phần được chỉ định trong trường hợp sau:", options: ["Tăng sinh đơn giản phối hợp với u xơ tử cung hoặc nội mạc tử cung ở phụ nữ trên 40 tuổi", "Tăng sinh dạng nang tuyến đã điều trị bằng progesteron không hiệu quả", "Tăng sinh không điển hình nhưng có triệu chứng rong huyết ở phụ nữ trẻ", "Tăng sinh không điển hình ở phụ nữ béo phì, nhiều con, kèm theo cao huyết áp", "Tăng sinh không điển hình ở phụ nữ trên 40 tuổi."], answer: 4, explanation: "Với tổn thương tiền ung thư (tăng sinh không điển hình) ở phụ nữ trên 40 tuổi (đã đủ con, gần tuổi mãn kinh), cắt tử cung là phương pháp điều trị triệt để nhất để loại bỏ nguy cơ tiến triển thành ung thư." },
+            { question: "Phương pháp điều trị cho một bệnh nhân 50 tuổi, thể trạng còn tốt bị ung thư niêm mạc tử cung giai đoạn IIB là:", options: ["Cắt tử cung toàn phần và hai phần phụ", "Cắt tử cung toàn phần và hai phần phụ + một phần âm đạo + lấy hạch bị xâm nhiễm", "Nội tiết Progesteron", "Hóa chất 5FU", "Đặt ống Cobalt buồng tử cung"], answer: 1, explanation: "Giai đoạn IIB (ung thư đã lan xuống cổ tử cung) đòi hỏi phẫu thuật triệt căn, bao gồm cắt tử cung rộng, cắt phần trên âm đạo và nạo vét hạch chậu để đảm bảo lấy hết tổn thương và đánh giá di căn hạch, sau đó có thể xạ trị bổ trợ." },
+            { question: "Có thể phát hiện sớm ung thư niêm mạc tử cung cho những phụ nữ nhóm nguy cơ cao bằng phương pháp sau, NGOẠI TRỪ:", options: ["Phiến đồ tế bào dịch hút từ buồng tử cung", "Test Progesteron", "Test Oestrogen", "Sinh thiết niêm mạc tử cung", "Siêu âm định kỳ"], answer: 2, explanation: "Không có 'Test Oestrogen' nào được sử dụng để sàng lọc ung thư nội mạc tử cung. Ngược lại, chính nồng độ Oestrogen cao không được đối kháng mới là yếu tố gây bệnh." }
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const quizContainer = document.getElementById('quiz-container');
+            const quizForm = document.getElementById('quiz-form');
+            const resultsContainer = document.getElementById('results-container');
+            const submitBtn = document.getElementById('submit-btn');
+
+            function renderQuiz() {
+                let quizHTML = '';
+                quizData.forEach((questionData, index) => {
+                    quizHTML += `
+                        <div class="question-card">
+                            <p class="question-text">${index + 1}. ${questionData.question}</p>
+                            <ul class="options-list">
+                                ${questionData.options.map((option, optionIndex) => `
+                                    <li>
+                                        <label>
+                                            <input type="radio" name="question${index}" value="${optionIndex}">
+                                            <span>${option}</span>
+                                        </label>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    `;
+                });
+                quizContainer.innerHTML = quizHTML;
+            }
+
+            function showResults(score, userAnswers) {
+                quizForm.classList.add('hidden');
+                resultsContainer.classList.remove('hidden');
+
+                let resultsHTML = `<div class="score">Bạn đã trả lời đúng ${score} trên ${quizData.length} câu</div>`;
+                
+                quizData.forEach((questionData, index) => {
+                    const userAnswerIndex = userAnswers[index];
+                    const correctAnswerIndex = questionData.answer;
+
+                    resultsHTML += `
+                        <div class="question-card result-card">
+                            <p class="question-text">${index + 1}. ${questionData.question}</p>
+                            <ul class="options-list result-options">
+                                ${questionData.options.map((option, optionIndex) => {
+                                    let className = '';
+                                    if (optionIndex === correctAnswerIndex) {
+                                        className = 'correct-answer';
+                                    } else if (optionIndex === userAnswerIndex) {
+                                        className = 'incorrect-answer';
+                                    }
+                                    return `
+                                        <li>
+                                            <label class="${className}">
+                                                <input type="radio" name="result${index}" ${userAnswerIndex === optionIndex ? 'checked' : ''} disabled>
+                                                <span>${option}</span>
+                                            </label>
+                                        </li>
+                                    `;
+                                }).join('')}
+                            </ul>
+                            <div class="explanation">
+                                <strong>Giải thích:</strong> ${questionData.explanation}
+                            </div>
+                        </div>
+                    `;
+                });
+
+                resultsHTML += `
+                    <div class="btn-container">
+                        <button class="btn" id="retry-btn">Làm lại</button>
+                    </div>
+                `;
+
+                resultsContainer.innerHTML = resultsHTML;
+                
+                document.getElementById('retry-btn').addEventListener('click', retryQuiz);
+            }
+            
+            function retryQuiz() {
+                 resultsContainer.classList.add('hidden');
+                 resultsContainer.innerHTML = ''; // Clear previous results
+                 quizForm.classList.remove('hidden');
+                 quizForm.reset();
+                 window.scrollTo(0, 0);
+            }
+
+            quizForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                let score = 0;
+                const userAnswers = [];
+
+                quizData.forEach((questionData, index) => {
+                    const selectedOption = document.querySelector(`input[name="question${index}"]:checked`);
+                    const userAnswer = selectedOption ? parseInt(selectedOption.value) : -1;
+                    userAnswers.push(userAnswer);
+
+                    if (userAnswer === questionData.answer) {
+                        score++;
+                    }
+                });
+                
+                window.scrollTo(0, 0);
+                showResults(score, userAnswers);
+            });
+
+            // Initial render
+            renderQuiz();
+        });
+
+    </script>
+</body>
+</html>
+
